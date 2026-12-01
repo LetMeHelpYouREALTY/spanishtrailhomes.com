@@ -75,16 +75,13 @@ const routeConfig: Array<{
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Single build-time timestamp: Google treats inaccurate per-URL lastmod as low-signal;
-  // one honest deploy time is preferable to synthetic staggered dates.
-  const lastModified = new Date()
-
+  // No lastmod: these pages have no stored content-change date, and a build/deploy
+  // timestamp would tell Google every URL changed on each deploy.
   const staticEntries = routeConfig.map(({ path, priority, changeFrequency }) => {
     const portrait = resolveAgentPortrait(path === '/' ? 'homepage-hero' : path)
     const communityPhoto = getAbsoluteSiteImageUrl(ogPhotoForPath(path))
     return {
       url: `${baseUrl}${path === '/' ? '' : path}`,
-      lastModified,
       changeFrequency,
       priority,
       images: [communityPhoto, getAgentPortraitAbsoluteUrl(portrait.id)],
@@ -95,7 +92,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = `/neighborhoods/${slug}`
     return {
       url: `${baseUrl}${path}`,
-      lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
       images: [
