@@ -1,7 +1,6 @@
 import type { NextRequest } from 'next/server'
 import { ImageResponse } from 'next/og'
 
-export const runtime = 'edge'
 
 const width = 1200
 const height = 630
